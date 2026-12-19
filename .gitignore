@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build output (packages are uploaded to GitHub Releases)
+dist/
+build/
+*.deb
+*.rpm
+*.AppImage
+
+# The original WinRAR Windows installer and anything extracted from it: third-party software,
+# never part of this repository
+*.exe
+*.dll
+*.sfx
+
+# Logs and editor files
+*.log
+.idea/
+.vscode/
+.DS_Store
+
+# Claude Code / agent tools
+.claude/
+.agents/
+skills-lock.json
