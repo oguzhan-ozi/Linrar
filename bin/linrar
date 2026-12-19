@@ -1,0 +1,11 @@
+#!/bin/sh
+# Linrar launcher: finds the program files (source checkout, /usr/lib/linrar or an AppImage) and starts them.
+HERE="$(dirname "$(readlink -f "$0")")"
+for d in "$HERE/.." "$HERE/../lib/linrar"; do
+    [ -f "$d/linrar/__main__.py" ] && SRC="$(cd "$d" && pwd)" && break
+done
+[ -n "$SRC" ] || { echo "linrar: program files not found" >&2; exit 1; }
+python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1"); from gi.repository import Adw
+assert (Adw.get_major_version(), Adw.get_minor_version()) >= (1, 5)' 2>/dev/null || {
+  echo "linrar: needs python3, PyGObject, GTK 4 and libadwaita >= 1.5" >&2; exit 1; }
+PYTHONPATH="$SRC${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m linrar "$@"

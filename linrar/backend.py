@@ -12,7 +12,7 @@ from .i18n import t
 
 SEVENZ = shutil.which("7z") or shutil.which("7zz")
 
-# Formats Winux can create. key -> (label, extension)
+# Formats Linrar can create. key -> (label, extension)
 CREATE_FORMATS = {
     "rar": ("RAR", ".rar"),
     "7z": ("7Z", ".7z"),

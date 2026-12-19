@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Winux packager: builds .deb, .rpm and an AppDir without dpkg/rpmbuild (adapted from Spacedesk-Linux, MIT).
+"""Linrar packager: builds .deb, .rpm and an AppDir without dpkg/rpmbuild (adapted from Spacedesk-Linux, MIT).
 
 Usage:   python3 packaging/build.py [deb] [rpm] [appdir]   (no arguments: all)
 Output:  dist/
@@ -10,10 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
-from winux import APP_ID, ICON, REPO_URL, __version__ as VERSION  # noqa: E402
-from winux.integration import MIME_XML, desktop_entry  # noqa: E402
+from linrar import APP_ID, ICON, REPO_URL, __version__ as VERSION  # noqa: E402
+from linrar.integration import MIME_XML, desktop_entry  # noqa: E402
 
-NAME = "winux"
+NAME = "linrar"
 SUMMARY = "Modern archive manager for Linux, a WinRAR alternative (RAR, ZIP, 7Z, TAR and more)"
 DESC = ("Create, open, test, repair and extract RAR, ZIP, 7Z, TAR, GZ, XZ, ZST, ISO and other archives with a "
         "GTK 4 / libadwaita interface: passwords, split volumes, recovery records, self-extracting archives, "
@@ -26,7 +26,7 @@ DEB_DEPENDS = ("python3 (>= 3.12), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 
 DEB_RECOMMENDS = "unrar | unrar-free, xdg-utils"
 RPM_REQUIRES = ["python3", "python3-gobject", "gtk4", "libadwaita", "/usr/bin/7z", "/usr/bin/bsdtar"]
 RPM_RECOMMENDS = ["xdg-utils"]
-RPM_OWN_DIRS = ("usr/lib/winux", "usr/share/doc/winux")
+RPM_OWN_DIRS = ("usr/lib/linrar", "usr/share/doc/linrar")
 POSTINST = ("if command -v update-mime-database >/dev/null; then update-mime-database /usr/share/mime || true; fi\n"
             "if command -v update-desktop-database >/dev/null; then update-desktop-database -q /usr/share/applications || true; fi\n"
             "if command -v gtk-update-icon-cache >/dev/null; then gtk-update-icon-cache -q -t /usr/share/icons/hicolor || true; fi\n")
@@ -37,8 +37,8 @@ NOW = int(os.environ.get("SOURCE_DATE_EPOCH", time.time()))
 def tree():
     """[(package path, mode, bytes)]: the layout under /usr."""
     files = []
-    for p in sorted((ROOT / "winux").glob("*.py")):
-        files.append((f"usr/lib/{NAME}/winux/{p.name}", 0o644, p.read_bytes()))
+    for p in sorted((ROOT / "linrar").glob("*.py")):
+        files.append((f"usr/lib/{NAME}/linrar/{p.name}", 0o644, p.read_bytes()))
     files += [
         (f"usr/bin/{NAME}", 0o755, (ROOT / "bin" / NAME).read_bytes()),
         (f"usr/share/applications/{APP_ID}.desktop", 0o644, desktop_entry(NAME).encode()),
@@ -161,7 +161,7 @@ def header(tags, region):
 
 def build_rpm():
     files = tree()
-    # own only Winux's directories: /usr/bin, /usr/lib... belong to the "filesystem" package (Fedora: mode 0555),
+    # own only Linrar's directories: /usr/bin, /usr/lib... belong to the "filesystem" package (Fedora: mode 0555),
     # and owning them with other metadata makes rpm refuse the install as a file conflict
     dirs = [d for d in dirs_of(files) if any(d == o or d.startswith(o + "/") for o in RPM_OWN_DIRS)]
     entries = [(f"./{d}", 0o40755, b"") for d in dirs] + [(f"./{p}", 0o100000 | m, d) for p, m, d in files]

@@ -1,5 +1,5 @@
 """Desktop integration: launcher, menu entry, MIME associations, file-manager context menus.
-Works from a source checkout, a .deb/.rpm install (/usr/lib/winux) and an AppImage ($APPIMAGE)."""
+Works from a source checkout, a .deb/.rpm install (/usr/lib/linrar) and an AppImage ($APPIMAGE)."""
 import configparser
 import json
 import os
@@ -14,16 +14,16 @@ from .i18n import t
 HOME = Path.home()
 DATA = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
-ROOT = Path(__file__).resolve().parent.parent  # repo checkout, or /usr/lib/winux in a package
-WRAPPER = HOME / ".local/bin/winux"
+ROOT = Path(__file__).resolve().parent.parent  # repo checkout, or /usr/lib/linrar in a package
+WRAPPER = HOME / ".local/bin/linrar"
 DESKTOP_ID = f"{APP_ID}.desktop"
 APP_DESKTOP = DATA / "applications" / DESKTOP_ID
 SYSTEM_DESKTOP = Path("/usr/share/applications") / DESKTOP_ID  # installed by the .deb / .rpm
 USER_ICON = DATA / f"icons/hicolor/scalable/apps/{ICON_NAME}.svg"
 MIMEAPPS = CONFIG / "mimeapps.list"
-SETTINGS = CONFIG / "winux/settings.json"
+SETTINGS = CONFIG / "linrar/settings.json"
 NAUTILUS = DATA / "nautilus/scripts"
-DOLPHIN = DATA / "kio/servicemenus/winux.desktop"
+DOLPHIN = DATA / "kio/servicemenus/linrar.desktop"
 
 # Setup-dialog extensions -> MIME types they cover
 ASSOC = {
@@ -42,15 +42,15 @@ ASSOC = {
     "UUE": ["text/x-uuencode"],
     "XZ": ["application/x-xz", "application/x-xz-compressed-tar"],
     "Z": ["application/x-compress", "application/x-tarz"],
-    "ZIPX": ["application/x-winux-zipx"],
+    "ZIPX": ["application/x-linrar-zipx"],
     "ZST": ["application/zstd", "application/x-zstd-compressed-tar"],
-    "001": ["application/x-winux-split"],
+    "001": ["application/x-linrar-split"],
 }
-# zipx and .001 have no freedesktop MIME type; Winux registers its own.
+# zipx and .001 have no freedesktop MIME type; Linrar registers its own.
 MIME_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-  <mime-type type="application/x-winux-zipx"><comment>ZIPX archive</comment><glob pattern="*.zipx"/></mime-type>
-  <mime-type type="application/x-winux-split"><comment>Split archive volume</comment><glob pattern="*.001"/></mime-type>
+  <mime-type type="application/x-linrar-zipx"><comment>ZIPX archive</comment><glob pattern="*.zipx"/></mime-type>
+  <mime-type type="application/x-linrar-split"><comment>Split archive volume</comment><glob pattern="*.001"/></mime-type>
 </mime-info>
 """
 ALL_MIMES = [m for ms in ASSOC.values() for m in ms]
@@ -83,23 +83,23 @@ def icon_file():
 
 
 def launcher():
-    """Command that starts this Winux: the AppImage, the packaged /usr/bin/winux, or a wrapper script
+    """Command that starts this Linrar: the AppImage, the packaged /usr/bin/linrar, or a wrapper script
     in ~/.local/bin for a source checkout."""
     if os.environ.get("APPIMAGE"):
         return os.environ["APPIMAGE"]
-    packaged = ROOT.parent.parent / "bin/winux"  # /usr/lib/winux -> /usr/bin/winux
-    if packaged.is_file() and ROOT.name == "winux" and ROOT.parent.name == "lib":
+    packaged = ROOT.parent.parent / "bin/linrar"  # /usr/lib/linrar -> /usr/bin/linrar
+    if packaged.is_file() and ROOT.name == "linrar" and ROOT.parent.name == "lib":
         return str(packaged)
     WRAPPER.parent.mkdir(parents=True, exist_ok=True)
     WRAPPER.write_text(f'#!/bin/sh\nPYTHONPATH="{ROOT}${{PYTHONPATH:+:$PYTHONPATH}}" '
-                       f'exec "{sys.executable}" -m winux "$@"\n')
+                       f'exec "{sys.executable}" -m linrar "$@"\n')
     WRAPPER.chmod(0o755)
     return str(WRAPPER)
 
 
 def desktop_entry(exec_cmd):
     """The .desktop file, translated into every interface language."""
-    lines = ["[Desktop Entry]", "Type=Application", "Name=Winux",
+    lines = ["[Desktop Entry]", "Type=Application", "Name=Linrar",
              f"GenericName={i18n.value('generic_name', 'en')}"]
     lines += [f"GenericName[{l}]={i18n.value('generic_name', l)}" for l in i18n.LANGS if l != "en"]
     lines.append(f"Comment={i18n.value('desktop_comment', 'en')}")
@@ -130,7 +130,7 @@ def set_menu_entry(on):
             APP_DESKTOP.parent.mkdir(parents=True, exist_ok=True)
             APP_DESKTOP.write_text(desktop_entry(launcher()))
             _install_icon()
-        pkg = DATA / "mime/packages/winux.xml"
+        pkg = DATA / "mime/packages/linrar.xml"
         pkg.parent.mkdir(parents=True, exist_ok=True)
         pkg.write_text(MIME_XML)
         _quiet(["update-mime-database", str(DATA / "mime")])
@@ -185,7 +185,7 @@ def associated(ext):
 
 
 def set_associations(exts_on):
-    """exts_on: {ext: bool}. Only touches entries Winux owns or is asked to own."""
+    """exts_on: {ext: bool}. Only touches entries Linrar owns or is asked to own."""
     if any(exts_on.values()) and not menu_entry_installed():
         set_menu_entry(True)  # the default app must exist as a .desktop file
     cp = _read_mimeapps(must_parse=True)
@@ -212,18 +212,18 @@ def set_associations(exts_on):
 
 
 # ---------- file-manager context menus ----------
-def _items():  # (label, winux args), in the current interface language
+def _items():  # (label, linrar args), in the current interface language
     return [(t("c_extract_here"), "--extract-here"), (t("ctx_extract_folder"), "--extract-to-folder"),
             (t("c_add"), "--add")]
 
 
 def context_menu_installed():
-    return DOLPHIN.exists() or any(NAUTILUS.glob("Winux*"))
+    return DOLPHIN.exists() or any(NAUTILUS.glob("Linrar*"))
 
 
 def set_context_menu(on, cascaded=True):
     # remove old copies first so toggling "cascaded" (or the language) works
-    for p in NAUTILUS.glob("Winux*"):
+    for p in NAUTILUS.glob("Linrar*"):
         shutil.rmtree(p) if p.is_dir() else p.unlink()
     DOLPHIN.unlink(missing_ok=True)
     if not on:
@@ -231,21 +231,21 @@ def set_context_menu(on, cascaded=True):
     cmd = launcher()
     items = _items()
     # Nautilus: each script is a menu item; a folder becomes a submenu.
-    base = NAUTILUS / "Winux" if cascaded else NAUTILUS
+    base = NAUTILUS / "Linrar" if cascaded else NAUTILUS
     base.mkdir(parents=True, exist_ok=True)
     for label, arg in items:
-        f = base / (label if cascaded else f"Winux - {label}").replace("/", "-")
+        f = base / (label if cascaded else f"Linrar - {label}").replace("/", "-")
         f.write_text(f'#!/bin/sh\nexec "{cmd}" {arg} "$@"\n')
         f.chmod(0o755)
     # Dolphin / KDE
     DOLPHIN.parent.mkdir(parents=True, exist_ok=True)
-    actions = ";".join(f"winux{i}" for i in range(len(items)))
+    actions = ";".join(f"linrar{i}" for i in range(len(items)))
     body = ["[Desktop Entry]", "Type=Service", "MimeType=all/allfiles;inode/directory;",
             f"Actions={actions}", f"Icon={ICON_NAME}"]
     if cascaded:
-        body.append("X-KDE-Submenu=Winux")
+        body.append("X-KDE-Submenu=Linrar")
     for i, (label, arg) in enumerate(items):
-        body += ["", f"[Desktop Action winux{i}]", f"Name={label}", f"Icon={ICON_NAME}", f'Exec="{cmd}" {arg} %F']
+        body += ["", f"[Desktop Action linrar{i}]", f"Name={label}", f"Icon={ICON_NAME}", f'Exec="{cmd}" {arg} %F']
     DOLPHIN.write_text("\n".join(body) + "\n")
     DOLPHIN.chmod(0o755)
 

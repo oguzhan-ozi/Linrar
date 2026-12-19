@@ -1,6 +1,6 @@
 """Fetch RARLAB's official `rar` for Linux into the user's data dir.
 
-The RAR license forbids redistributing `rar` inside another package, so Winux downloads
+The RAR license forbids redistributing `rar` inside another package, so Linrar downloads
 the unmodified official tarball on the user's request instead of shipping it.
 """
 import io
@@ -14,12 +14,12 @@ from pathlib import Path
 
 from .i18n import t
 
-DATA_DIR = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "winux"
+DATA_DIR = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "linrar"
 BIN_DIR = DATA_DIR / "bin"
 DOWNLOAD_PAGE = "https://www.rarlab.com/download.htm"
 BASE = "https://www.rarlab.com/"
 FALLBACK = "rar/rarlinux-x64-730.tar.gz"
-UA = {"User-Agent": "Winux"}
+UA = {"User-Agent": "Linrar"}
 
 
 def find_rar():

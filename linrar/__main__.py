@@ -1,11 +1,11 @@
-"""Winux entry point.
+"""Linrar entry point.
 
-  winux [PATH...]                    open a folder or archive
-  winux --extract-here FILE...       file-manager actions
-  winux --extract-to-folder FILE...
-  winux --add FILE...
-  winux --install                    add the app-menu entry (source checkout / AppImage)
-  winux --version
+  linrar [PATH...]                    open a folder or archive
+  linrar --extract-here FILE...       file-manager actions
+  linrar --extract-to-folder FILE...
+  linrar --add FILE...
+  linrar --install                    add the app-menu entry (source checkout / AppImage)
+  linrar --version
 """
 import sys
 from pathlib import Path

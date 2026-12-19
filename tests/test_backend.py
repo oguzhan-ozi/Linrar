@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from winux import backend, rarfetch
+from linrar import backend, rarfetch
 
 
 class RoundTrip(unittest.TestCase):
@@ -58,8 +58,8 @@ class RoundTrip(unittest.TestCase):
     def test_rar(self):
         arc, info = self.roundtrip("rar", password="gizli")
         self.assertTrue(info.is_rar)
-        backend.set_comment(arc, "Winux test", "gizli")
-        self.assertIn("Winux test", backend.list_archive(arc, "gizli").comment)
+        backend.set_comment(arc, "Linrar test", "gizli")
+        self.assertIn("Linrar test", backend.list_archive(arc, "gizli").comment)
 
     @unittest.skipUnless(rarfetch.find_rar(), "rar not installed")
     def test_rar_options(self):

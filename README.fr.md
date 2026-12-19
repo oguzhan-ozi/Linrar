@@ -1,14 +1,14 @@
-# Winux
+# Linrar
 
 🌐 **Language / Dil / Langue / Idioma / Sprache / 语言 / 言語 / भाषा**: [English](README.md) | [Türkçe](README.tr.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Deutsch](README.de.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [हिन्दी](README.hi.md)
 
-Une alternative moderne à WinRAR pour Linux. **Winux** est un gestionnaire d'archives natif en Python/GTK4 + libadwaita : créez, ouvrez, testez, réparez et extrayez des archives RAR, ZIP, 7Z, TAR et bien d'autres formats depuis une seule fenêtre épurée.
+Une alternative moderne à WinRAR pour Linux. **Linrar** est un gestionnaire d'archives natif en Python/GTK4 + libadwaita : créez, ouvrez, testez, réparez et extrayez des archives RAR, ZIP, 7Z, TAR et bien d'autres formats depuis une seule fenêtre épurée.
 
-> Projet indépendant, ni affilié à RARLAB ou win.rar GmbH, ni approuvé par eux. RAR et WinRAR sont des marques de leurs propriétaires respectifs. Winux ne contient aucun code de WinRAR : la création d'archives RAR utilise l'outil officiel en ligne de commande `rar` de RARLAB, que Winux télécharge depuis rarlab.com à votre demande (il n'est pas inclus).
+> Projet indépendant, ni affilié à RARLAB ou win.rar GmbH, ni approuvé par eux. RAR et WinRAR sont des marques de leurs propriétaires respectifs. Linrar ne contient aucun code de WinRAR : la création d'archives RAR utilise l'outil officiel en ligne de commande `rar` de RARLAB, que Linrar télécharge depuis rarlab.com à votre demande (il n'est pas inclus).
 
 <p align="center">
-  <img src="docs/screenshot-main.png" width="300" alt="Fenêtre principale de Winux : le contenu d'une archive RAR">
-  <img src="docs/screenshot-add.png" width="300" alt="Boîte de dialogue « Ajouter à l'archive » de Winux : nom et paramètres de l'archive">
+  <img src="docs/screenshot-main.png" width="300" alt="Fenêtre principale de Linrar : le contenu d'une archive RAR">
+  <img src="docs/screenshot-add.png" width="300" alt="Boîte de dialogue « Ajouter à l'archive » de Linrar : nom et paramètres de l'archive">
 </p>
 
 ## Fonctionnalités
@@ -28,29 +28,29 @@ Une alternative moderne à WinRAR pour Linux. **Winux** est un gestionnaire d'ar
 
 - Python 3.12 ou plus récent, PyGObject, GTK 4 et libadwaita 1.5 ou plus récent
 - 7-Zip (`7z`) et bsdtar (libarchive)
-- Facultatif : l'outil `rar` de RARLAB, uniquement pour créer des archives RAR (Winux le télécharge pour vous)
+- Facultatif : l'outil `rar` de RARLAB, uniquement pour créer des archives RAR (Linrar le télécharge pour vous)
 
 ## Installation
 
-Téléchargez le paquet de votre distribution depuis la page [Releases](https://github.com/oguzhan-ozi/Winux/releases).
+Téléchargez le paquet de votre distribution depuis la page [Releases](https://github.com/oguzhan-ozi/Linrar/releases).
 
 **Debian / Ubuntu / Mint**
 
 ```bash
-sudo apt install ./winux_1.0.0_all.deb
+sudo apt install ./linrar_1.0.0_all.deb
 ```
 
 **Fedora / openSUSE / RHEL**
 
 ```bash
-sudo dnf install ./winux-1.0.0-1.noarch.rpm
+sudo dnf install ./linrar-1.0.0-1.noarch.rpm
 ```
 
 **AppImage**
 
 ```bash
-chmod +x Winux-x86_64.AppImage
-./Winux-x86_64.AppImage   # utilise python3, PyGObject, GTK 4, libadwaita, 7z et bsdtar du système
+chmod +x Linrar-x86_64.AppImage
+./Linrar-x86_64.AppImage   # utilise python3, PyGObject, GTK 4, libadwaita, 7z et bsdtar du système
 ```
 
 **Arch Linux** (dépendances pour l'AppImage ou les sources)
@@ -62,30 +62,30 @@ sudo pacman -S python-gobject gtk4 libadwaita 7zip libarchive
 **Lancer depuis les sources**
 
 ```bash
-git clone https://github.com/oguzhan-ozi/Winux.git && cd Winux
-bin/winux
+git clone https://github.com/oguzhan-ozi/Linrar.git && cd Linrar
+bin/linrar
 ```
 
 ## Utilisation
 
-1. Ouvrez **Winux** depuis le menu des applications (ou lancez `winux`). Parcourez vos dossiers ; double-cliquez sur une archive pour l'ouvrir comme un dossier.
+1. Ouvrez **Linrar** depuis le menu des applications (ou lancez `linrar`). Parcourez vos dossiers ; double-cliquez sur une archive pour l'ouvrir comme un dossier.
 2. Sélectionnez des fichiers et cliquez sur **Ajouter** (Alt+A). Choisissez le format, la compression et les autres options dans les onglets, puis cliquez sur **Créer**.
 3. Sélectionnez une archive, ou des fichiers qu'elle contient, et cliquez sur **Extraire** (Alt+E). **Tester** (Alt+T) vérifie qu'une archive ne contient pas d'erreurs.
 4. Changez la langue de l'interface dans ☰ → **Paramètres** → **Langue**.
 
-`winux --help` affiche les options de la ligne de commande : `--extract-here`, `--extract-to-folder`, `--add` (utilisées par les menus contextuels) et `--install` (ajoute Winux au menu des applications lorsqu'il est lancé depuis les sources ou l'AppImage).
+`linrar --help` affiche les options de la ligne de commande : `--extract-here`, `--extract-to-folder`, `--add` (utilisées par les menus contextuels) et `--install` (ajoute Linrar au menu des applications lorsqu'il est lancé depuis les sources ou l'AppImage).
 
 ## Prise en charge de RAR
 
-L'ouverture, le test et l'extraction des archives RAR fonctionnent toujours. La création d'archives RAR nécessite l'outil officiel `rar` de RARLAB, dont la licence interdit de l'inclure dans d'autres paquets. Winux le télécharge donc depuis rarlab.com en un clic (**Paramètres → Général → Prise en charge de RAR**, ou **Activer** dans la boîte de dialogue « Ajouter à l'archive ») dans `~/.local/share/winux/bin` : ni mot de passe root, ni terminal. Si `rar` est déjà installé sur le système, Winux l'utilise. `rar` est un partagiciel (shareware) : une licence peut être achetée sur [rarlab.com](https://www.rarlab.com).
+L'ouverture, le test et l'extraction des archives RAR fonctionnent toujours. La création d'archives RAR nécessite l'outil officiel `rar` de RARLAB, dont la licence interdit de l'inclure dans d'autres paquets. Linrar le télécharge donc depuis rarlab.com en un clic (**Paramètres → Général → Prise en charge de RAR**, ou **Activer** dans la boîte de dialogue « Ajouter à l'archive ») dans `~/.local/share/linrar/bin` : ni mot de passe root, ni terminal. Si `rar` est déjà installé sur le système, Linrar l'utilise. `rar` est un partagiciel (shareware) : une licence peut être achetée sur [rarlab.com](https://www.rarlab.com).
 
 ## Intégration au gestionnaire de fichiers
 
 **Paramètres → Intégration** est l'équivalent de la boîte de dialogue de configuration (Setup) de WinRAR :
 
-- **Associer à Winux** : RAR, ZIP, 7Z, ARJ, BZ2, CAB, GZ, ISO, JAR, LZ, LZH, TAR, UUE, XZ, Z, ZIPX, ZST, 001
+- **Associer à Linrar** : RAR, ZIP, 7Z, ARJ, BZ2, CAB, GZ, ISO, JAR, LZ, LZH, TAR, UUE, XZ, Z, ZIPX, ZST, 001
 - **Interface** : raccourci sur le bureau et entrée dans le menu des applications
-- **Intégration au shell** : *Extraire ici*, *Extraire vers un dossier* et *Ajouter à l'archive* dans le menu contextuel de Nautilus et de Dolphin, éventuellement regroupés dans un sous-menu « Winux »
+- **Intégration au shell** : *Extraire ici*, *Extraire vers un dossier* et *Ajouter à l'archive* dans le menu contextuel de Nautilus et de Dolphin, éventuellement regroupés dans un sous-menu « Linrar »
 
 ## Limitations
 

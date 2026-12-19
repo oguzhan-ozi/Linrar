@@ -4,9 +4,9 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
-from winux import i18n
+from linrar import i18n
 
-SRC = Path(__file__).resolve().parent.parent / "winux"
+SRC = Path(__file__).resolve().parent.parent / "linrar"
 
 
 def fields(s):
@@ -59,7 +59,7 @@ class Translations(unittest.TestCase):
         import ast
         ui_kw = {"title", "label", "subtitle", "description", "tooltip_text", "placeholder_text", "heading",
                  "body", "button_label", "comments", "application_name"}
-        allowed = {"Winux", "GitHub", ""}
+        allowed = {"Linrar", "GitHub", ""}
         turkish = re.compile("[çğıöşüÇĞİÖŞÜ]")
         for f in SRC.glob("*.py"):
             if f.name in ("i18n.py", "__init__.py"):

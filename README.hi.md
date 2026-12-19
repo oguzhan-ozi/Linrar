@@ -1,14 +1,14 @@
-# Winux
+# Linrar
 
 🌐 **Language / Dil / Langue / Idioma / Sprache / 语言 / 言語 / भाषा**: [English](README.md) | [Türkçe](README.tr.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Deutsch](README.de.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [हिन्दी](README.hi.md)
 
-Linux के लिए WinRAR का एक आधुनिक विकल्प। **Winux** Python/GTK4 + libadwaita में बना एक नेटिव आर्काइव मैनेजर है: RAR, ZIP, 7Z, TAR और कई अन्य फ़ॉर्मैट को एक ही साफ़-सुथरी विंडो से बनाएँ, खोलें, जाँचें, सुधारें और निकालें।
+Linux के लिए WinRAR का एक आधुनिक विकल्प। **Linrar** Python/GTK4 + libadwaita में बना एक नेटिव आर्काइव मैनेजर है: RAR, ZIP, 7Z, TAR और कई अन्य फ़ॉर्मैट को एक ही साफ़-सुथरी विंडो से बनाएँ, खोलें, जाँचें, सुधारें और निकालें।
 
-> यह एक स्वतंत्र प्रोजेक्ट है, जो RARLAB या win.rar GmbH से संबद्ध नहीं है और न ही उनके द्वारा समर्थित है। RAR और WinRAR अपने-अपने मालिकों के ट्रेडमार्क हैं। Winux में WinRAR का कोई कोड नहीं है: RAR आर्काइव बनाने के लिए यह RARLAB के आधिकारिक `rar` कमांड-लाइन टूल का उपयोग करता है, जिसे Winux आपके कहने पर rarlab.com से डाउनलोड करता है (यह साथ में शामिल नहीं है)।
+> यह एक स्वतंत्र प्रोजेक्ट है, जो RARLAB या win.rar GmbH से संबद्ध नहीं है और न ही उनके द्वारा समर्थित है। RAR और WinRAR अपने-अपने मालिकों के ट्रेडमार्क हैं। Linrar में WinRAR का कोई कोड नहीं है: RAR आर्काइव बनाने के लिए यह RARLAB के आधिकारिक `rar` कमांड-लाइन टूल का उपयोग करता है, जिसे Linrar आपके कहने पर rarlab.com से डाउनलोड करता है (यह साथ में शामिल नहीं है)।
 
 <p align="center">
-  <img src="docs/screenshot-main.png" width="300" alt="Winux की मुख्य विंडो: एक RAR आर्काइव की सामग्री">
-  <img src="docs/screenshot-add.png" width="300" alt="Winux का “आर्काइव में जोड़ें” डायलॉग: आर्काइव का नाम और पैरामीटर">
+  <img src="docs/screenshot-main.png" width="300" alt="Linrar की मुख्य विंडो: एक RAR आर्काइव की सामग्री">
+  <img src="docs/screenshot-add.png" width="300" alt="Linrar का “आर्काइव में जोड़ें” डायलॉग: आर्काइव का नाम और पैरामीटर">
 </p>
 
 ## विशेषताएँ
@@ -28,29 +28,29 @@ Linux के लिए WinRAR का एक आधुनिक विकल्�
 
 - Python 3.12 या नया, PyGObject, GTK 4 और libadwaita 1.5 या नया
 - 7-Zip (`7z`) और bsdtar (libarchive)
-- वैकल्पिक: RARLAB का `rar`, केवल RAR आर्काइव बनाने के लिए (Winux इसे आपके लिए डाउनलोड करता है)
+- वैकल्पिक: RARLAB का `rar`, केवल RAR आर्काइव बनाने के लिए (Linrar इसे आपके लिए डाउनलोड करता है)
 
 ## इंस्टॉलेशन
 
-अपने डिस्ट्रीब्यूशन का पैकेज [Releases](https://github.com/oguzhan-ozi/Winux/releases) पेज से डाउनलोड करें।
+अपने डिस्ट्रीब्यूशन का पैकेज [Releases](https://github.com/oguzhan-ozi/Linrar/releases) पेज से डाउनलोड करें।
 
 **Debian / Ubuntu / Mint**
 
 ```bash
-sudo apt install ./winux_1.0.0_all.deb
+sudo apt install ./linrar_1.0.0_all.deb
 ```
 
 **Fedora / openSUSE / RHEL**
 
 ```bash
-sudo dnf install ./winux-1.0.0-1.noarch.rpm
+sudo dnf install ./linrar-1.0.0-1.noarch.rpm
 ```
 
 **AppImage**
 
 ```bash
-chmod +x Winux-x86_64.AppImage
-./Winux-x86_64.AppImage   # सिस्टम के python3, PyGObject, GTK 4, libadwaita, 7z और bsdtar का उपयोग करता है
+chmod +x Linrar-x86_64.AppImage
+./Linrar-x86_64.AppImage   # सिस्टम के python3, PyGObject, GTK 4, libadwaita, 7z और bsdtar का उपयोग करता है
 ```
 
 **Arch Linux** (AppImage या सोर्स के लिए डिपेंडेंसी)
@@ -62,30 +62,30 @@ sudo pacman -S python-gobject gtk4 libadwaita 7zip libarchive
 **सोर्स से चलाएँ**
 
 ```bash
-git clone https://github.com/oguzhan-ozi/Winux.git && cd Winux
-bin/winux
+git clone https://github.com/oguzhan-ozi/Linrar.git && cd Linrar
+bin/linrar
 ```
 
 ## उपयोग
 
-1. एप्लिकेशन मेनू से **Winux** खोलें (या `winux` चलाएँ)। अपने फ़ोल्डर ब्राउज़ करें; किसी आर्काइव पर डबल-क्लिक करके उसे फ़ोल्डर की तरह खोलें।
+1. एप्लिकेशन मेनू से **Linrar** खोलें (या `linrar` चलाएँ)। अपने फ़ोल्डर ब्राउज़ करें; किसी आर्काइव पर डबल-क्लिक करके उसे फ़ोल्डर की तरह खोलें।
 2. फ़ाइलें चुनें और **जोड़ें** (Alt+A) पर क्लिक करें। टैब में फ़ॉर्मैट, कम्प्रेशन और अन्य विकल्प चुनें, फिर **बनाएँ** पर क्लिक करें।
 3. कोई आर्काइव या उसके अंदर की फ़ाइलें चुनें और **निकालें** (Alt+E) पर क्लिक करें। **जाँचें** (Alt+T) आर्काइव में त्रुटियों की जाँच करता है।
 4. इंटरफ़ेस की भाषा ☰ → **सेटिंग्स** → **भाषा** में बदलें।
 
-`winux --help` कमांड-लाइन विकल्प दिखाता है: `--extract-here`, `--extract-to-folder`, `--add` (राइट-क्लिक मेनू इनका उपयोग करते हैं) और `--install` (सोर्स या AppImage से चलाने पर Winux को एप्लिकेशन मेनू में जोड़ता है)।
+`linrar --help` कमांड-लाइन विकल्प दिखाता है: `--extract-here`, `--extract-to-folder`, `--add` (राइट-क्लिक मेनू इनका उपयोग करते हैं) और `--install` (सोर्स या AppImage से चलाने पर Linrar को एप्लिकेशन मेनू में जोड़ता है)।
 
 ## RAR समर्थन
 
-RAR आर्काइव खोलना, जाँचना और निकालना हमेशा काम करता है। RAR आर्काइव बनाने के लिए RARLAB का आधिकारिक `rar` टूल चाहिए, जिसका लाइसेंस उसे दूसरे पैकेजों में शामिल करने की अनुमति नहीं देता। इसलिए Winux इसे एक क्लिक में rarlab.com से `~/.local/share/winux/bin` में डाउनलोड करता है (**सेटिंग्स → सामान्य → RAR समर्थन**, या “आर्काइव में जोड़ें” डायलॉग में **सक्षम करें**): न root पासवर्ड, न टर्मिनल। अगर सिस्टम पर `rar` पहले से इंस्टॉल है, तो Winux उसी का उपयोग करता है। `rar` एक शेयरवेयर है: इसका लाइसेंस [rarlab.com](https://www.rarlab.com) से खरीदा जा सकता है।
+RAR आर्काइव खोलना, जाँचना और निकालना हमेशा काम करता है। RAR आर्काइव बनाने के लिए RARLAB का आधिकारिक `rar` टूल चाहिए, जिसका लाइसेंस उसे दूसरे पैकेजों में शामिल करने की अनुमति नहीं देता। इसलिए Linrar इसे एक क्लिक में rarlab.com से `~/.local/share/linrar/bin` में डाउनलोड करता है (**सेटिंग्स → सामान्य → RAR समर्थन**, या “आर्काइव में जोड़ें” डायलॉग में **सक्षम करें**): न root पासवर्ड, न टर्मिनल। अगर सिस्टम पर `rar` पहले से इंस्टॉल है, तो Linrar उसी का उपयोग करता है। `rar` एक शेयरवेयर है: इसका लाइसेंस [rarlab.com](https://www.rarlab.com) से खरीदा जा सकता है।
 
 ## फ़ाइल मैनेजर इंटीग्रेशन
 
 **सेटिंग्स → एकीकरण** WinRAR के सेटअप डायलॉग के समान है:
 
-- **Winux से संबद्ध करें**: RAR, ZIP, 7Z, ARJ, BZ2, CAB, GZ, ISO, JAR, LZ, LZH, TAR, UUE, XZ, Z, ZIPX, ZST, 001
+- **Linrar से संबद्ध करें**: RAR, ZIP, 7Z, ARJ, BZ2, CAB, GZ, ISO, JAR, LZ, LZH, TAR, UUE, XZ, Z, ZIPX, ZST, 001
 - **इंटरफ़ेस**: डेस्कटॉप शॉर्टकट और एप्लिकेशन मेनू प्रविष्टि
-- **शेल इंटीग्रेशन**: Nautilus और Dolphin के राइट-क्लिक मेनू में *यहीं निकालें*, *फ़ोल्डर में निकालें* और *आर्काइव में जोड़ें*, चाहें तो “Winux” सबमेनू में समूहित
+- **शेल इंटीग्रेशन**: Nautilus और Dolphin के राइट-क्लिक मेनू में *यहीं निकालें*, *फ़ोल्डर में निकालें* और *आर्काइव में जोड़ें*, चाहें तो “Linrar” सबमेनू में समूहित
 
 ## सीमाएँ
 

@@ -38,7 +38,7 @@ def _fmt_time(ts):
 
 
 class Row(GObject.Object):
-    __gtype_name__ = "WinuxRow"
+    __gtype_name__ = "LinrarRow"
 
     def __init__(self, name, path, is_dir, size=0, packed=None, mtime_key="", mtime="", encrypted=False):
         super().__init__()
@@ -54,7 +54,7 @@ def _cmp(a, b):
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="Winux", default_width=1100, default_height=680)
+        super().__init__(application=app, title="Linrar", default_width=1100, default_height=680)
         self.settings = integration.load_settings()
         self.mode = "fs"  # or "archive"
         self.cwd = Path.home()
@@ -403,7 +403,7 @@ class Window(Adw.ApplicationWindow):
             except OSError as err:
                 self.toast(t("folder_error", e=err.strerror))
             self.path_entry.set_text(str(self.cwd))
-            self.set_title(f"{self.cwd.name or '/'} — Winux")
+            self.set_title(f"{self.cwd.name or '/'} — Linrar")
             self.path_entry.set_icon_from_icon_name(Gtk.EntryIconPosition.PRIMARY, "folder-symbolic")
         else:
             if query:  # Find: search the whole archive, not only this folder
@@ -416,7 +416,7 @@ class Window(Adw.ApplicationWindow):
                 rows.append(Row(names(e), e.path.strip("/"), e.is_dir, e.size, e.packed, e.mtime,
                                 self._arc_time(e.mtime), e.encrypted))
             self.path_entry.set_text(str(self.apath) + ("/" + self.inner if self.inner else ""))
-            self.set_title(f"{self.apath.name} — Winux")
+            self.set_title(f"{self.apath.name} — Linrar")
             self.path_entry.set_icon_from_icon_name(Gtk.EntryIconPosition.PRIMARY, "package-x-generic-symbolic")
         self.packed_col.set_visible(self.mode == "archive")
         self.lock_icon.set_visible(self.mode == "archive" and self.info.encrypted)
@@ -709,7 +709,7 @@ class Window(Adw.ApplicationWindow):
         row = files[0]
         if self.mode == "fs":
             return self.launch(row.path)
-        tmp = tempfile.mkdtemp(prefix="winux-")
+        tmp = tempfile.mkdtemp(prefix="linrar-")
         self._tmpdirs.append(tmp)
         a = self.apath
         self.run_task(t("j_opening"), lambda p, j, pw: backend.extract(a, tmp, [row.path], pw, "a", p, j),
@@ -873,7 +873,7 @@ class Window(Adw.ApplicationWindow):
             paths = [r.path for r in rows]
         else:
             # shortcut: extracts synchronously so the drop has real files; slow for huge selections.
-            tmp = tempfile.mkdtemp(prefix="winux-drag-")
+            tmp = tempfile.mkdtemp(prefix="linrar-drag-")
             self._tmpdirs.append(tmp)
             try:
                 backend.extract(self.apath, tmp, [r.path for r in rows], self.passwords.get(str(self.apath)))
